@@ -30,3 +30,17 @@ atpg:
 	tmax -shell -f $(FLOW)/tcl/atpg.tcl | tee $(OUT)/atpg.log
 clean:
 	rm -rf build
+
+.PHONY: ci
+
+ci:
+	mkdir -p build
+	iverilog -g2012 -s tb_scan_chain \
+		-o build/simple.vvp \
+		rtl/scan_chain.sv tb/tb_scan_chain.sv
+	vvp build/simple.vvp
+
+	iverilog -g2012 -s tb_scan_chain_cascade \
+		-o build/cascade.vvp \
+		rtl/scan_chain.sv tb/tb_scan_chain_cascade.sv
+	vvp build/cascade.vvp

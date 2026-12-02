@@ -4,9 +4,12 @@ make -C sim cascade
 
 make -C sim uvm-hw
 
+make -C tb/sva test N=8
+
+for n in 1 8 16 32; do make -C tb/sva clean; make -C tb/sva test N=$n 2>&1 | tee tb/sva/run_N$n.log; done
+
 Parameters:
 - N: Scan chain width (default 8, minimum 1).
--
 
 IO:
 - clk: Rising-edge clock.

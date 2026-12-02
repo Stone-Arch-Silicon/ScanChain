@@ -8,6 +8,10 @@ make -C tb/sva test N=8
 
 for n in 1 8 16 32; do make -C tb/sva clean; make -C tb/sva test N=$n 2>&1 | tee tb/sva/run_N$n.log; done
 
+make -C tb/uvm/scan clean test N=8
+
+for n in 1 16 32; do make -C tb/uvm/scan clean test N=$n | grep -E "checks=|UVM_ERROR|UVM_FATAL"; done.
+
 Parameters:
 - N: Scan chain width (default 8, minimum 1).
 

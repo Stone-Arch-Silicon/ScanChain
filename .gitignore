@@ -30,6 +30,6 @@ sim/build/
 # Editor files
 .vscode/
 
-build/
+build/*
 *.log
-csrc
+csrc/*

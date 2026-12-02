@@ -29,3 +29,6 @@ sim/build/
 
 # Editor files
 .vscode/
+
+build/
+*.log

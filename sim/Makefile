@@ -40,3 +40,22 @@ uvm-hw:
 
 clean:
 	rm -rf $(BUILD)
+
+	.PHONY: cascade-param
+
+cascade-param:
+	@set -e; \
+	for n in 1 2 3 8 16; do \
+	    for c in 1 2 4 5 8; do \
+	        mkdir -p $(BUILD)/cascade_param; \
+	        (cd $(BUILD)/cascade_param && \
+	        $(VCS) -full64 -sverilog \
+	            ../../../rtl/scan_chain.sv \
+	            ../../../rtl/scan_chain_cascade.sv \
+	            ../../../tb/tb_scan_chain_cascade_param.sv \
+	            -top tb_scan_chain_cascade_param \
+	            -pvalue+tb_scan_chain_cascade_param.N=$$n \
+	            -pvalue+tb_scan_chain_cascade_param.NUM_CHAINS=$$c \
+	            -o simv && ./simv); \
+	    done; \
+	done

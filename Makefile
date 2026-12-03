@@ -43,3 +43,22 @@ clean:
 	$(MAKE) -C sim clean
 	$(MAKE) -C tb/sva clean
 	rm -rf build
+
+CASCADE_WIDTHS ?= 1 2 3 8 16
+CASCADE_COUNTS ?= 1 2 4 5 8
+
+.PHONY: cascade-param
+cascade-param:
+	@mkdir -p build
+	@set -e; for n in $(CASCADE_WIDTHS); do \
+	    for c in $(CASCADE_COUNTS); do \
+	        iverilog -g2012 -s tb_scan_chain_cascade_param \
+	            -Ptb_scan_chain_cascade_param.N=$$n \
+	            -Ptb_scan_chain_cascade_param.NUM_CHAINS=$$c \
+	            -o build/cascade_param.vvp \
+	            rtl/scan_chain.sv \
+	            rtl/scan_chain_cascade.sv \
+	            tb/tb_scan_chain_cascade_param.sv; \
+	        vvp build/cascade_param.vvp; \
+	    done; \
+	done

@@ -1,0 +1,4 @@
+LIB_SRC  = /path/to/library.lib
+LIB_DB   = /path/to/library.db
+CELLS_V  = /path/to/cells.v
+SIM_DEFS =SIM_DEFS = -DFUNCTIONAL -DUNIT_DELAY=\#0

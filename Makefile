@@ -43,3 +43,11 @@ clean:
 	$(MAKE) -C sim clean
 	$(MAKE) -C tb/sva clean
 	rm -rf build
+
+CASCADE_WIDTHS ?= 1 2 3 8 16
+CASCADE_COUNTS ?= 1 2 4 5 8
+
+.PHONY: cascade-param
+
+cascade-param:
+	$(MAKE) -C sim cascade-param VCS=$(VCS)

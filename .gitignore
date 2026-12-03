@@ -32,4 +32,11 @@ sim/build/
 
 build/*
 *.log
-csrc/*
+csrc/*syn/config.mk
+alib-*/
+scan_chain_N*.db
+*.svf
+command.log
+filenames*.log
+syn/build/
+syn/config.mk

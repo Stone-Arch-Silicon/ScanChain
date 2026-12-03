@@ -72,6 +72,8 @@ module tb_scan_chain_cascade;
     endtask
 
     initial begin
+        $dumpfile("cascade.vcd");
+        $dumpvars(0, tb_scan_chain_cascade);
         rst_n = 0;
         scan_en = 0;
         scan_in = 0;

@@ -58,6 +58,8 @@ module tb_scan_chain;
     endtask
 
     initial begin
+        $dumpfile("scan_chain.vcd");
+        $dumpvars(0, tb_scan_chain);
         // Initialize
         rst_n   = 0;
         scan_en = 0;
